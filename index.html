@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venceslas Kanontin Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout idea: left-aligned engineering page; hero pairs an intro with a datasheet-style summary; projects are spec cards grouped by domain; EN/FR switch. */
+:root{--bg:#F3F5F7;--surface:#FFFFFF;--ink:#14202B;--muted:#51606E;--line:#D5DBE1;--accent:#A4530F;--accent-soft:#F6E7D8;--display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1820;--surface:#17232D;--ink:#E8EDF1;--muted:#9FB0BD;--line:#2A3A47;--accent:#E59A52;--accent-soft:#2B2118;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1820;--surface:#17232D;--ink:#E8EDF1;--muted:#9FB0BD;--line:#2A3A47;--accent:#E59A52;--accent-soft:#2B2118;color-scheme:dark}
+html[data-lang="fr"] [data-l="en"]{display:none}
+html:not([data-lang="fr"]) [data-l="fr"]{display:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.sec-head h2{font-size:34px}
+.sec-intro{color:var(--muted);max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:10px;padding-bottom:10px}
+.brand{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:500 13px var(--mono);padding:7px 12px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+</style>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top">V. Kanontin</a>
+<nav aria-label="Sections"><ul><li><a href="#about"><span data-l="en">About</span><span data-l="fr">À propos</span></a></li><li><a href="#experience"><span data-l="en">Experience</span><span data-l="fr">Expérience</span></a></li><li><a href="#embedded"><span data-l="en">Embedded</span><span data-l="fr">Embarqué</span></a></li><li><a href="#software"><span data-l="en">Software</span><span data-l="fr">Logiciel</span></a></li><li><a href="#cpp"><span data-l="en">C++</span><span data-l="fr">C++</span></a></li><li><a href="#infrastructure"><span data-l="en">Infrastructure</span><span data-l="fr">Infrastructure</span></a></li><li><a href="#skills"><span data-l="en">Skills</span><span data-l="fr">Compétences</span></a></li><li><a href="#awards"><span data-l="en">Awards</span><span data-l="fr">Distinctions</span></a></li><li><a href="#contact"><span data-l="en">Contact</span><span data-l="fr">Contact</span></a></li></ul></nav>
+<div class="lang" role="group" aria-label="Language / Langue">
+<button type="button" id="lang-en" aria-pressed="true">EN</button>
+<button type="button" id="lang-fr" aria-pressed="false">FR</button>
+</div>
+</div>
+</header>
+
+<style>
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,60px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:56ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn.ghost{color:var(--accent);background:transparent}
+.stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:32px;padding:0;list-style:none}
+.stats b{display:block;font-family:var(--display);font-size:30px;line-height:1.1}
+.stats li>span{font-size:14px;color:var(--muted)}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--accent-soft);font-family:var(--mono);font-size:13px}
+.sheet dl{margin:0;padding:6px 16px 10px}
+.sheet div.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sheet div.row:last-child{border-bottom:0}
+.sheet dt{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.sheet dd{margin:0}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero" id="top">
+<div class="wrap">
+<div>
+<p class="kicker"><span data-l="en">Embedded Systems and Software Engineer · Omaha, Nebraska</span><span data-l="fr">Ingénieur systèmes embarqués et logiciel · Omaha, Nebraska</span></p>
+<h1><span data-l="en">Hi, I'm <em>Venceslas Kanontin</em></span><span data-l="fr">Bonjour, je suis <em>Venceslas Kanontin</em></span></h1>
+<p class="lead"><span data-l="en">I build connected products on both sides: the electronics and firmware inside the device, and the web and mobile software around it. Ten years of boards, microcontrollers, platforms, and networks delivered for schools, insurers, hospitals, an airport, and industry.</span><span data-l="fr">Je construis des produits connectés des deux côtés : l'électronique et le firmware dans l'appareil, et le logiciel web et mobile autour. Dix ans de cartes, de microcontrôleurs, de plateformes et de réseaux livrés pour des écoles, des assureurs, des hôpitaux, un aéroport et l'industrie.</span></p>
+<div class="cta">
+<a class="btn primary" href="#contact"><span data-l="en">Get in touch</span><span data-l="fr">Me contacter</span></a>
+<a class="btn ghost" href="#embedded"><span data-l="en">View projects</span><span data-l="fr">Voir les projets</span></a>
+</div>
+<ul class="stats">
+<li><b>10</b><span data-l="en">years in embedded and software</span><span data-l="fr">ans en embarqué et logiciel</span></li>
+<li><b>117+</b><span data-l="en">schools using the Smart School Bell</span><span data-l="fr">écoles équipées de la sirène scolaire</span></li>
+<li><b>25+</b><span data-l="en">projects delivered</span><span data-l="fr">projets livrés</span></li>
+<li><b>4</b><span data-l="en">first-prize innovation awards</span><span data-l="fr">premiers prix d'innovation</span></li>
+</ul>
+</div>
+<aside class="sheet" aria-label="Summary sheet">
+<div class="sheet-top"><span><span data-l="en">SUMMARY SHEET</span><span data-l="fr">FICHE TECHNIQUE</span></span><span>REV 2026</span></div>
+<dl>
+<div class="row"><dt><span data-l="en">Cores</span><span data-l="fr">Cœurs</span></dt><dd>ESP32, ESP8266, STM32, PIC, AVR, Raspberry Pi</dd></div>
+<div class="row"><dt>Firmware</dt><dd>C, C++, FreeRTOS, ESP-IDF, STM32 HAL</dd></div>
+<div class="row"><dt><span data-l="en">Buses</span><span data-l="fr">Bus</span></dt><dd>CAN, I2C, SPI, UART, RS-232, Modbus</dd></div>
+<div class="row"><dt>Radio</dt><dd>Wi-Fi, Bluetooth LE, LoRa, LoRaWAN, NFC</dd></div>
+<div class="row"><dt><span data-l="en">Hardware</span><span data-l="fr">Matériel</span></dt><dd><span data-l="en">Schematic, PCB layout, soldering, bring-up, enclosure</span><span data-l="fr">Schéma, routage PCB, soudure, mise au point, boîtier</span></dd></div>
+<div class="row"><dt><span data-l="en">Software</span><span data-l="fr">Logiciel</span></dt><dd>Laravel, Vue.js, Django, Flutter, Qt 6, AWS</dd></div>
+</dl>
+</aside>
+</div>
+</div>
+
+<main>
+
+<style>
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:20px}
+.panel p,.panel li{color:var(--muted);font-size:15.5px}
+.panel ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+<div class="wrap">
+<div class="sec-head"><p class="kicker"><span data-l="en">Who I am</span><span data-l="fr">Qui je suis</span></p><h2><span data-l="en">About me</span><span data-l="fr">À propos</span></h2></div>
+<div class="about">
+<div class="panel"><h3><span data-l="en">Background</span><span data-l="fr">Parcours</span></h3><p><span data-l="en">I trained in electrical engineering and industrial computing, then spent ten years building devices and software in Cotonou, Benin: PIC and AVR boards programmed in C first, then ESP8266, ESP32, and Raspberry Pi, alongside web platforms and mobile apps. A product leaves my bench complete, hardware and software.</span><span data-l="fr">Formé en génie électrique et informatique industrielle, j'ai passé dix ans à construire des appareils et des logiciels à Cotonou, au Bénin : d'abord des cartes PIC et AVR programmées en C, puis ESP8266, ESP32 et Raspberry Pi, en parallèle de plateformes web et d'applications mobiles. Un produit quitte mon atelier complet, matériel et logiciel.</span></p></div>
+<div class="panel"><h3><span data-l="en">Education</span><span data-l="fr">Formation</span></h3><ul>
+<li><span data-l="en">Bachelor's degree (Licence), Industrial Computing and Maintenance, CERCO, Benin</span><span data-l="fr">Licence professionnelle, Informatique industrielle et maintenance, CERCO, Bénin</span></li>
+<li><span data-l="en">DUT, Electrical Engineering and Industrial Computing, USTB, Benin</span><span data-l="fr">DUT, Génie électrique et informatique industrielle, USTB, Bénin</span></li>
+<li><span data-l="en">BTS, Industrial Computing and Maintenance</span><span data-l="fr">BTS, Informatique industrielle et maintenance</span></li>
+<li><span data-l="en">ESL and Cybersecurity, Metropolitan Community College, Omaha (current)</span><span data-l="fr">Anglais (ESL) et cybersécurité, Metropolitan Community College, Omaha (en cours)</span></li>
+</ul></div>
+<div class="panel"><h3><span data-l="en">Currently</span><span data-l="fr">Aujourd'hui</span></h3><p><span data-l="en">Based in Omaha since December 2025 and running Factorial-T LLC, where I design IoT hardware and connected software. I am redesigning my school bell controller around the ESP32 and preparing the AWS Solutions Architect Associate exam.</span><span data-l="fr">Installé à Omaha depuis décembre 2025, je dirige Factorial-T LLC, où je conçois du matériel IoT et des logiciels connectés. Je refais le contrôleur de ma sirène scolaire autour de l'ESP32 et je prépare la certification AWS Solutions Architect Associate.</span></p></div>
+</div>
+</div>
+</section>
+
+<style>
+.jobs{display:flex;flex-direction:column;gap:18px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.job h3{font-size:22px}
+.job .where{color:var(--muted);font-size:15px}
+.job .when{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.job ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:15.5px;max-width:80ch}
+</style>
+<section id="experience">
+<div class="wrap">
+<div class="sec-head"><p class="kicker"><span data-l="en">Work</span><span data-l="fr">Travail</span></p><h2><span data-l="en">Experience</span><span data-l="fr">Expérience</span></h2></div>
+<div class="jobs"><article class="job"><div class="job-top"><div><h3><span data-l="en">Embedded and Software Engineer, Owner</span><span data-l="fr">Ingénieur embarqué et logiciel, fondateur</span></h3><p class="where">Factorial-T LLC · Omaha, NE</p></div><p class="when"><span data-l="en">Mar 2026 – Present</span><span data-l="fr">Mars 2026 – aujourd'hui</span></p></div><ul class="pts"><li><span data-l="en">Design custom boards, firmware, and sensor systems, and build the web and mobile applications around them.</span><span data-l="fr">Conception de cartes, de firmware et de systèmes de capteurs sur mesure, avec les applications web et mobiles qui les accompagnent.</span></li><li><span data-l="en">Redesigning the Smart School Bell around the ESP32, with a DS3231 clock, a contactor power stage, and encrypted schedule tokens.</span><span data-l="fr">Refonte de la sirène scolaire autour de l'ESP32, avec horloge DS3231, étage de puissance à contacteur et jetons d'horaires chiffrés.</span></li><li><span data-l="en">Published two C++ demonstrations in 2026: a Qt 6 forestry analysis tool and the repair of a legacy scientific library.</span><span data-l="fr">Deux démonstrations C++ publiées en 2026 : un outil d'analyse forestière en Qt 6 et la remise en état d'une bibliothèque scientifique ancienne.</span></li></ul><ul class="tags"><li>ESP32</li><li>C++17 / Qt 6</li><li>Laravel</li><li>AWS</li></ul></article><article class="job"><div class="job-top"><div><h3><span data-l="en">Lead Engineer and Team Lead</span><span data-l="fr">Ingénieur principal et chef d'équipe</span></h3><p class="where">Celerite Holding · Cotonou, Benin</p></div><p class="when"><span data-l="en">Mar 2022 – Jan 2026</span><span data-l="fr">Mars 2022 – janv. 2026</span></p></div><ul class="pts"><li><span data-l="en">Led architecture, backend, and AWS deployment of a multi-country health and travel insurance platform.</span><span data-l="fr">Direction de l'architecture, du backend et du déploiement AWS d'une plateforme d'assurance santé et voyage multi-pays.</span></li><li><span data-l="en">Built MoMo Finger, a fingerprint cash withdrawal terminal, and a connected suggestion box, from PCB to application.</span><span data-l="fr">Réalisation de MoMo Finger, terminal de retrait par empreinte digitale, et d'une boîte à suggestions connectée, du PCB à l'application.</span></li><li><span data-l="en">Delivered public sector platforms for monitoring and evaluation and for hospital performance ratings.</span><span data-l="fr">Livraison de plateformes pour le secteur public : suivi-évaluation et notation de la performance des hôpitaux.</span></li><li><span data-l="en">Installed client networks, IP camera surveillance, and fire detection systems, and led a team of four.</span><span data-l="fr">Installation de réseaux, de vidéosurveillance IP et de systèmes de détection incendie chez les clients, et encadrement d'une équipe de quatre personnes.</span></li></ul><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>Custom PCB</li><li>Flutter</li><li>AWS</li><li>Cisco</li></ul></article><article class="job"><div class="job-top"><div><h3><span data-l="en">Embedded Systems Engineer and Full-Stack Developer</span><span data-l="fr">Ingénieur systèmes embarqués et développeur full-stack</span></h3><p class="where">C2I · Cotonou, Benin</p></div><p class="when"><span data-l="en">Jan 2016 – Dec 2021</span><span data-l="fr">Janv. 2016 – déc. 2021</span></p></div><ul class="pts"><li><span data-l="en">Designed and manufactured the automatic school bell, a vehicle key cabinet for Cotonou airport, an industrial LED display, and an irrigation controller.</span><span data-l="fr">Conception et fabrication de la sirène scolaire automatique, d'une armoire à clés pour l'aéroport de Cotonou, d'un journal lumineux industriel et d'un contrôleur d'irrigation.</span></li><li><span data-l="en">Wrote firmware in C and C++ for PIC (MPLAB, MikroC), AVR, ESP8266, and ESP32 with LoRa, MQTT, SPI, and RS-232.</span><span data-l="fr">Écriture de firmware en C et C++ pour PIC (MPLAB, MikroC), AVR, ESP8266 et ESP32, avec LoRa, MQTT, SPI et RS-232.</span></li><li><span data-l="en">Developed web platforms in Laravel, Vue.js, and Django, plus Android and Flutter apps and WordPress sites.</span><span data-l="fr">Développement de plateformes web en Laravel, Vue.js et Django, d'applications Android et Flutter et de sites WordPress.</span></li><li><span data-l="en">Trained and supervised engineering students on their thesis projects.</span><span data-l="fr">Formation et encadrement d'étudiants sur leurs projets de mémoire.</span></li></ul><ul class="tags"><li>PIC</li><li>AVR</li><li>C</li><li>Raspberry Pi</li><li>LoRa</li><li>Laravel</li><li>Django</li></ul></article></div>
+</div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px}
+.card .status{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.card p.desc{color:var(--muted);font-size:15.5px}
+.card .more{font-size:14.5px;font-weight:500}
+.card .tags{margin-top:auto;padding-top:4px}
+</style>
+<section id="embedded"><div class="wrap"><div class="sec-head"><p class="kicker"><span data-l="en">Electronics, firmware and IoT</span><span data-l="fr">Électronique, firmware et IoT</span></p><h2><span data-l="en">Embedded projects</span><span data-l="fr">Projets embarqués</span></h2><p class="sec-intro"><span data-l="en">Devices I designed and built, from the board to the firmware and the enclosure.</span><span data-l="fr">Des appareils que j'ai conçus et fabriqués, de la carte au firmware et au boîtier.</span></p></div><div class="grid"><article class="card"><p class="status"><span data-l="en">IoT · SaaS · Celerite Holding product, in 117+ schools</span><span data-l="fr">IoT · SaaS · produit Celerite Holding, dans plus de 117 écoles</span></p><h3><span data-l="en">Smart School Bell</span><span data-l="fr">Sirène scolaire automatique</span></h3><p class="desc"><span data-l="en">A controller that rings a school's siren on schedule and skips weekends and holidays. The first generation used an ATmega set up over Bluetooth from an Android app. The new board uses an ESP32 with a DS3231 clock on I2C, a contactor stage for 220 V AC and 12 V DC sirens, mains detection, an OLED display, and AES-256 encrypted schedule tokens issued by the SaaS platform.</span><span data-l="fr">Un contrôleur qui déclenche la sirène de l'école selon l'emploi du temps, sans sonner les week-ends ni les jours fériés. La première génération utilisait un ATmega configuré en Bluetooth depuis une application Android. La nouvelle carte repose sur un ESP32 avec horloge DS3231 en I2C, un étage contacteur pour sirènes 220 V AC et 12 V DC, la détection secteur, un écran OLED et des jetons d'horaires chiffrés en AES-256 émis par la plateforme SaaS.</span></p><ul class="tags"><li>ESP32</li><li>DS3231 / I2C</li><li>ATmega</li><li>Bluetooth</li><li>AES-256</li><li>Laravel</li><li>Vue.js</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Fintech · Embedded · First Prize, MTN MoMo Hackathon 2022</span><span data-l="fr">Fintech · Embarqué · 1er prix, MTN MoMo Hackathon 2022</span></p><h3>MoMo Finger</h3><p class="desc"><span data-l="en">A terminal that lets a customer withdraw mobile money with a fingerprint. Custom board and firmware, sensors and actuators, a Flutter app, and a secure backend API.</span><span data-l="fr">Un terminal qui permet de retirer de l'argent mobile avec son empreinte digitale. Carte et firmware sur mesure, capteurs et actionneurs, application Flutter et API backend sécurisée.</span></p><ul class="tags"><li>Embedded C</li><li>PCB</li><li>Fingerprint sensor</li><li>Flutter</li><li>REST API</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Hardware · App</span><span data-l="fr">Matériel · Application</span></p><h3><span data-l="en">Digital Suggestion Box</span><span data-l="fr">Boîte à suggestions digitale</span></h3><p class="desc"><span data-l="en">A connected suggestion box built end to end: PCB design, firmware, 3D-printed enclosure, and companion app.</span><span data-l="fr">Une boîte à suggestions connectée réalisée de bout en bout : conception du PCB, firmware, boîtier imprimé en 3D et application associée.</span></p><ul class="tags"><li>PCB</li><li>Firmware</li><li>3D printing</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Embedded · Security · Cotonou airport</span><span data-l="fr">Embarqué · Sécurité · aéroport de Cotonou</span></p><h3><span data-l="en">Vehicle Key Management</span><span data-l="fr">Gestion des clés de véhicules</span></h3><p class="desc"><span data-l="en">A secure key cabinet that tracks who checks out each vehicle key.</span><span data-l="fr">Une armoire à clés sécurisée qui trace la sortie de chaque clé de véhicule.</span></p><ul class="tags"><li>Raspberry Pi</li><li>Python</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Industrial · SCB-Lafarge</span><span data-l="fr">Industrie · SCB-Lafarge</span></p><h3><span data-l="en">Industrial LED Scrolling Display</span><span data-l="fr">Journal lumineux industriel</span></h3><p class="desc"><span data-l="en">A large LED message display: electronics, PCB, and firmware.</span><span data-l="fr">Un grand afficheur LED à défilement : électronique, PCB et firmware.</span></p><ul class="tags"><li>AVR / PIC</li><li>C</li><li>PCB</li><li>LED matrix</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">AgriTech · IoT</span><span data-l="fr">AgriTech · IoT</span></p><h3><span data-l="en">Automatic Irrigation Controller</span><span data-l="fr">Contrôleur d'irrigation automatique</span></h3><p class="desc"><span data-l="en">Sensor-driven irrigation that switches pumps and solenoid valves, with field nodes linked over LoRa.</span><span data-l="fr">Une irrigation pilotée par capteurs qui commande pompes et électrovannes, avec des nœuds de terrain reliés en LoRa.</span></p><ul class="tags"><li>Microcontroller</li><li>LoRa</li><li>Sensors</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">IoT · Telematics · fleet operators</span><span data-l="fr">IoT · Télématique · gestionnaires de flotte</span></p><h3>Celerite Tracking</h3><p class="desc"><span data-l="en">A GPS fleet tracking platform built on 2G and 4G trackers and a self-hosted tracking server.</span><span data-l="fr">Une plateforme de suivi de flotte par GPS, basée sur des traceurs 2G et 4G et un serveur de suivi auto-hébergé.</span></p><ul class="tags"><li>GPS 2G/4G</li><li>Traccar</li><li>NestJS</li><li>Vue.js</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Sensors · Calibration · Cotonou airport</span><span data-l="fr">Capteurs · Étalonnage · aéroport de Cotonou</span></p><h3><span data-l="en">Baggage Scale Sensors</span><span data-l="fr">Capteurs de balances à bagages</span></h3><p class="desc"><span data-l="en">Installation and calibration of load-cell sensors on baggage-weighing scales for the ground-handling operator.</span><span data-l="fr">Installation et étalonnage de capteurs de pesage sur les balances à bagages de l'opérateur d'assistance au sol.</span></p><ul class="tags"><li>Load cells</li><li>Calibration</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Factorial-T · in development</span><span data-l="fr">Factorial-T · en développement</span></p><h3><span data-l="en">Customer Feedback Terminal</span><span data-l="fr">Borne d'avis clients</span></h3><p class="desc"><span data-l="en">A four-button counter device that records how customers rate a service, even when the network is down.</span><span data-l="fr">Un boîtier de comptoir à quatre boutons qui enregistre la satisfaction des clients, même sans réseau.</span></p><ul class="tags"><li>Battery + USB-C</li><li>Wi-Fi</li><li>Offline storage</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Factorial-T · prototype</span><span data-l="fr">Factorial-T · prototype</span></p><h3><span data-l="en">Edge Vision Monitor</span><span data-l="fr">Vision embarquée</span></h3><p class="desc"><span data-l="en">A computer vision prototype that analyses body pose on low-cost edge hardware instead of a server.</span><span data-l="fr">Un prototype de vision par ordinateur qui analyse la posture sur du matériel embarqué à bas coût plutôt que sur un serveur.</span></p><ul class="tags"><li>ESP32-CAM</li><li>Raspberry Pi</li><li>Jetson</li></ul></article></div></div></section>
+<section id="software"><div class="wrap"><div class="sec-head"><p class="kicker"><span data-l="en">Web, mobile and APIs</span><span data-l="fr">Web, mobile et API</span></p><h2><span data-l="en">Software projects</span><span data-l="fr">Projets logiciels</span></h2><p class="sec-intro"><span data-l="en">Platforms and applications for the public sector, healthcare, insurance, logistics, and my own products.</span><span data-l="fr">Des plateformes et applications pour le secteur public, la santé, l'assurance, la logistique et mes propres produits.</span></p></div><div class="grid"><article class="card"><p class="status"><span data-l="en">Public sector · M&E · World Bank funded program</span><span data-l="fr">Secteur public · Suivi-évaluation · programme financé par la Banque mondiale</span></p><h3>PAPC / SIRAT</h3><p class="desc"><span data-l="en">A role-based monitoring and evaluation platform with field reporting dashboards and geo-tracking. Lead developer, DevOps, and cloud architect.</span><span data-l="fr">Une plateforme de suivi-évaluation avec gestion des rôles, tableaux de bord de remontée terrain et géolocalisation. Développeur principal, DevOps et architecte cloud.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>Docker</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Public sector · ReFORME program · 2025 to present</span><span data-l="fr">Secteur public · programme ReFORME · depuis 2025</span></p><h3><span data-l="en">BIP, Public Investment Project Bank</span><span data-l="fr">BIP, Banque intégrée des projets</span></h3><p class="desc"><span data-l="en">A platform for planning and tracking public investment projects.</span><span data-l="fr">Une plateforme de planification et de suivi des projets d'investissement public.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>MySQL</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Research · Data · ProFERE II program (GIZ), Côte d'Ivoire</span><span data-l="fr">Recherche · Données · programme ProFERE II (GIZ), Côte d'Ivoire</span></p><h3><span data-l="en">BIBLIO, Digital Research Library</span><span data-l="fr">BIBLIO, bibliothèque numérique de recherche</span></h3><p class="desc"><span data-l="en">An InvenioRDM digital repository for a national renewable-energy research program.</span><span data-l="fr">Un dépôt numérique InvenioRDM pour un programme national de recherche sur les énergies renouvelables.</span></p><ul class="tags"><li>InvenioRDM</li><li>Python</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Healthcare · Mobile · Swiss Cooperation</span><span data-l="fr">Santé · Mobile · Coopération suisse</span></p><h3><span data-l="en">Score Card, Hospital Performance</span><span data-l="fr">Carte de score, performance des hôpitaux</span></h3><p class="desc"><span data-l="en">A web and mobile app that standardizes performance ratings across health facilities nationwide, with CI/CD and cloud deployment.</span><span data-l="fr">Une application web et mobile qui harmonise la notation des établissements de santé à l'échelle nationale, avec CI/CD et déploiement cloud.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>React Native</li><li>CI/CD</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Insurance · Cloud · multi-country insurer</span><span data-l="fr">Assurance · Cloud · assureur multi-pays</span></p><h3><span data-l="en">BSI, Health and Travel Insurance Platform</span><span data-l="fr">BSI, plateforme d'assurance santé et voyage</span></h3><p class="desc"><span data-l="en">A digital subscription funnel (quote, onboarding, payment) with client and broker portals, an admin dashboard, and a marketing site. I led architecture, backend, and AWS deployment across 7 repositories.</span><span data-l="fr">Un parcours de souscription en ligne (devis, inscription, paiement) avec portails client et courtier, tableau de bord d'administration et site vitrine. J'ai dirigé l'architecture, le backend et le déploiement AWS sur 7 dépôts.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>WordPress</li><li>AWS</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Healthcare · cardiology practice</span><span data-l="fr">Santé · cabinet de cardiologie</span></p><h3>Docteur Cardio</h3><p class="desc"><span data-l="en">A patient mobile app, its backend, and a dashboard for the practitioner.</span><span data-l="fr">Une application mobile pour les patients, son backend et un tableau de bord pour le praticien.</span></p><ul class="tags"><li>Mobile</li><li>API</li><li>Dashboard</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">NFC · SaaS · Celerite Holding product · 2026</span><span data-l="fr">NFC · SaaS · produit Celerite Holding · 2026</span></p><h3>TapAdd.me</h3><p class="desc"><span data-l="en">One-tap contact sharing through NFC stickers, cards, and wristbands, with a SaaS back office and public profiles.</span><span data-l="fr">Le partage de contacts en un geste grâce à des stickers, cartes et bracelets NFC, avec un back-office SaaS et des profils publics.</span></p><ul class="tags"><li>NFC</li><li>Laravel</li><li>Vue.js</li><li>TypeScript</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">E-commerce · transitachat.com</span><span data-l="fr">E-commerce · transitachat.com</span></p><h3><span data-l="en">TransitAchat, Import and Logistics Platform</span><span data-l="fr">TransitAchat, plateforme d'import et de logistique</span></h3><p class="desc"><span data-l="en">A cross-border commerce platform: vehicle imports from the USA, auto-parts e-commerce with live U.S. stock and lead times, and a marketplace of parcel-forwarding agencies.</span><span data-l="fr">Une plateforme de commerce transfrontalier : import de véhicules depuis les USA, vente de pièces auto avec stock américain et délais en temps réel, et place de marché d'agences de transfert de colis.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>Payments</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">EdTech · language center</span><span data-l="fr">EdTech · centre de langues</span></p><h3><span data-l="en">English E-Learning Platform</span><span data-l="fr">Plateforme d'apprentissage de l'anglais</span></h3><p class="desc"><span data-l="en">An online course platform with learner accounts and integrated mobile-money payments.</span><span data-l="fr">Une plateforme de cours en ligne avec comptes apprenants et paiement Mobile Money intégré.</span></p><ul class="tags"><li>Web app</li><li>Mobile Money</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Logistics · industrial distributor</span><span data-l="fr">Logistique · distributeur industriel</span></p><h3><span data-l="en">Sonimex Waybill System</span><span data-l="fr">Gestion des bordereaux Sonimex</span></h3><p class="desc"><span data-l="en">A logistics and waybill management platform deployed on AWS.</span><span data-l="fr">Une plateforme de logistique et de gestion des bordereaux, déployée sur AWS.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>AWS</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Healthcare · physicians network</span><span data-l="fr">Santé · réseau de médecins</span></p><h3>Healthgate</h3><p class="desc"><span data-l="en">A professional social network for physicians. I built the CI/CD and the cloud deployment architecture.</span><span data-l="fr">Un réseau social professionnel pour médecins. J'ai construit le CI/CD et l'architecture de déploiement cloud.</span></p><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>CI/CD</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Utilities · water network operator</span><span data-l="fr">Services publics · opérateur de réseau d'eau</span></p><h3><span data-l="en">Water-Leak Management System</span><span data-l="fr">Gestion des fuites d'eau</span></h3><p class="desc"><span data-l="en">Reporting and tracking of leaks on a water network.</span><span data-l="fr">Signalement et suivi des fuites sur un réseau d'eau.</span></p><ul class="tags"><li>Django</li><li>Laravel</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">API · SCB-Lafarge</span><span data-l="fr">API · SCB-Lafarge</span></p><h3><span data-l="en">Quiz Game API</span><span data-l="fr">API de jeu de quiz</span></h3><p class="desc"><span data-l="en">The backend API for a general knowledge quiz game run by SCB-Lafarge.</span><span data-l="fr">L'API backend d'un jeu de culture générale (Génie en herbe) organisé par SCB-Lafarge.</span></p><ul class="tags"><li>Django</li><li>Python</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Mobile</span><span data-l="fr">Mobile</span></p><h3><span data-l="en">Mobile Apps</span><span data-l="fr">Applications mobiles</span></h3><p class="desc"><span data-l="en">An Android messaging app written in Java, and a Flutter app that creates virtual business cards and shares them offline.</span><span data-l="fr">Une application de messagerie Android en Java, et une application Flutter qui crée des cartes de visite virtuelles et les partage hors ligne.</span></p><ul class="tags"><li>Android</li><li>Java</li><li>Flutter</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Web</span><span data-l="fr">Web</span></p><h3><span data-l="en">WordPress Sites</span><span data-l="fr">Sites WordPress</span></h3><p class="desc"><span data-l="en">Business sites for Hotel Mosaly, Five Star Logistics, CAIRE Afrique, and the think tank Génération des Vigilants, plus several e-commerce stores for French companies.</span><span data-l="fr">Des sites pour l'Hôtel Mosaly, Five Star Logistics, CAIRE Afrique et le think tank Génération des Vigilants, ainsi que plusieurs boutiques en ligne pour des entreprises françaises.</span></p><ul class="tags"><li>WordPress</li><li>PHP</li><li>E-commerce</li></ul></article></div></div></section>
+<section id="cpp"><div class="wrap"><div class="sec-head"><p class="kicker"><span data-l="en">R&D and technical demonstrations</span><span data-l="fr">R&D et démonstrations techniques</span></p><h2><span data-l="en">C++ projects</span><span data-l="fr">Projets C++</span></h2><p class="sec-intro"><span data-l="en">Two Factorial-T demonstrations with public source code.</span><span data-l="fr">Deux démonstrations Factorial-T dont le code source est public.</span></p></div><div class="grid"><article class="card"><p class="status"><span data-l="en">C++ · Desktop · scientific software · 2026</span><span data-l="fr">C++ · Bureau · logiciel scientifique · 2026</span></p><h3><span data-l="en">Stand Analyzer, Forest Stand Analysis</span><span data-l="fr">Stand Analyzer, analyse de peuplements forestiers</span></h3><p class="desc"><span data-l="en">A C++17 and Qt 6 decision-support tool for forestry: CSV import, forestry metrics, a JSON rule-based prescription engine, a 10 to 30 year growth simulator with golden-master regression tests, PDF reports, a Windows installer, and accessibility to Section 508 and WCAG 2.1 AA.</span><span data-l="fr">Un outil d'aide à la décision forestière en C++17 et Qt 6 : import CSV, indicateurs forestiers, moteur de prescriptions à règles JSON, simulateur de croissance sur 10 à 30 ans avec tests de non-régression, rapports PDF, installateur Windows et accessibilité Section 508 et WCAG 2.1 AA.</span></p><a class="more" href="https://gitlab.com/celeriteholding/stand-analyzer"><span data-l="en">View the code on GitLab</span><span data-l="fr">Voir le code sur GitLab</span></a><ul class="tags"><li>C++17</li><li>Qt 6</li><li>CMake</li><li>SQLite</li><li>GitLab CI</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">C++ · Legacy modernization · 2026</span><span data-l="fr">C++ · Modernisation de code ancien · 2026</span></p><h3><span data-l="en">Legacy C++ Repair, ANN 1.0</span><span data-l="fr">Remise en état de code C++, ANN 1.0</span></h3><p class="desc"><span data-l="en">A 2005 scientific C++ library of about 8,100 lines brought back to life: moved to CMake, built for Windows with MinGW-w64, and verified against a golden-master baseline. Build errors went from 103 to zero and warnings from 61 to zero on Clang 18, with 33 of 33 regression tests passing on GCC 14.</span><span data-l="fr">Une bibliothèque scientifique C++ de 2005, d'environ 8 100 lignes, remise en service : passage à CMake, compilation Windows avec MinGW-w64 et vérification des résultats par rapport à une référence. Les erreurs de compilation sont passées de 103 à zéro et les avertissements de 61 à zéro sous Clang 18, avec 33 tests de non-régression sur 33 réussis sous GCC 14.</span></p><a class="more" href="https://gitlab.com/celeriteholding/legacy-cpp-repair"><span data-l="en">View the code on GitLab</span><span data-l="fr">Voir le code sur GitLab</span></a><ul class="tags"><li>C++17</li><li>CMake</li><li>GCC</li><li>Clang</li><li>MinGW-w64</li></ul></article></div></div></section>
+<section id="infrastructure"><div class="wrap"><div class="sec-head"><p class="kicker"><span data-l="en">Networks, security and energy</span><span data-l="fr">Réseaux, sécurité et énergie</span></p><h2><span data-l="en">Infrastructure installations</span><span data-l="fr">Installations d'infrastructure</span></h2><p class="sec-intro"><span data-l="en">Field work on client sites: networks, surveillance, servers, and power.</span><span data-l="fr">Du travail de terrain chez les clients : réseaux, vidéosurveillance, serveurs et énergie.</span></p></div><div class="grid"><article class="card"><p class="status"><span data-l="en">Networks · Security · commercial and industrial sites</span><span data-l="fr">Réseaux · Sécurité · sites commerciaux et industriels</span></p><h3><span data-l="en">Network, Surveillance and Life Safety</span><span data-l="fr">Réseaux, vidéosurveillance et sécurité incendie</span></h3><p class="desc"><span data-l="en">Network infrastructure with VPN and fiber links, IP camera surveillance with NVR, and fire detection and alarm systems.</span><span data-l="fr">Infrastructure réseau avec VPN et liaisons fibre, vidéosurveillance IP avec NVR, et systèmes de détection et d'alarme incendie.</span></p><ul class="tags"><li>Cisco</li><li>Ubiquiti</li><li>CCTV</li><li>Fiber</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">IT infrastructure · consulting firm</span><span data-l="fr">Infrastructure IT · cabinet de conseil</span></p><h3><span data-l="en">Call-Center Infrastructure</span><span data-l="fr">Infrastructure de centre d'appels</span></h3><p class="desc"><span data-l="en">Communication server, NAS backup, firewall, Windows Server administration, user and session management, and wired and wireless LAN.</span><span data-l="fr">Serveur de communication, sauvegarde NAS, pare-feu, administration Windows Server, gestion des utilisateurs et des sessions, réseau local filaire et sans fil.</span></p><ul class="tags"><li>Windows Server</li><li>Firewall</li><li>NAS</li><li>VoIP</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Wireless · Hospitality</span><span data-l="fr">Sans fil · Hôtellerie</span></p><h3><span data-l="en">Hotel Wi-Fi Network</span><span data-l="fr">Réseau Wi-Fi d'hôtel</span></h3><p class="desc"><span data-l="en">Design and deployment of full wireless coverage across two floors of a hotel, plus maintenance of its telephone network.</span><span data-l="fr">Conception et déploiement d'une couverture Wi-Fi complète sur les deux étages d'un hôtel, et maintenance de son réseau téléphonique.</span></p><ul class="tags"><li>Wi-Fi</li><li>Ubiquiti</li><li>Telephony</li></ul></article>
+<article class="card"><p class="status"><span data-l="en">Energy · isolated poultry farm</span><span data-l="fr">Énergie · ferme avicole isolée</span></p><h3><span data-l="en">Off-Grid Solar Power</span><span data-l="fr">Alimentation solaire autonome</span></h3><p class="desc"><span data-l="en">Sizing and installation of a standalone solar system for a remote agricultural site.</span><span data-l="fr">Dimensionnement et installation d'un système solaire autonome pour un site agricole isolé.</span></p><ul class="tags"><li>PV</li><li>Batteries</li><li>Inverters</li></ul></article></div></div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.skill h3{font-size:19px}
+</style>
+<section id="skills">
+<div class="wrap">
+<div class="sec-head"><p class="kicker"><span data-l="en">Toolbox</span><span data-l="fr">Boîte à outils</span></p><h2><span data-l="en">Skills</span><span data-l="fr">Compétences</span></h2></div>
+<div class="skills"><div class="skill"><h3><span data-l="en">Microcontrollers</span><span data-l="fr">Microcontrôleurs</span></h3><ul class="tags"><li>ESP32</li><li>ESP8266</li><li>STM32</li><li>PIC</li><li>AVR / ATmega</li><li>Arduino</li><li>TTGO LoRa</li><li>Raspberry Pi</li></ul></div><div class="skill"><h3><span data-l="en">Firmware</span><span data-l="fr">Firmware</span></h3><ul class="tags"><li>C</li><li>C++</li><li>FreeRTOS</li><li>ESP-IDF</li><li>STM32 HAL</li><li>MPLAB</li><li>MikroC</li><li>CMake</li></ul></div><div class="skill"><h3><span data-l="en">Buses and interfaces</span><span data-l="fr">Bus et interfaces</span></h3><ul class="tags"><li>CAN</li><li>I2C</li><li>SPI</li><li>UART</li><li>RS-232</li><li>Modbus</li><li>ADC</li><li>PWM</li></ul></div><div class="skill"><h3><span data-l="en">Wireless and IoT</span><span data-l="fr">Sans fil et IoT</span></h3><ul class="tags"><li>Wi-Fi</li><li>Bluetooth LE</li><li>LoRa</li><li>LoRaWAN</li><li>MQTT</li><li>NFC</li><li>GPS 2G/4G</li></ul></div><div class="skill"><h3><span data-l="en">Hardware design and test</span><span data-l="fr">Conception et test matériel</span></h3><ul class="tags"><li>EasyEDA</li><li>Proteus</li><li>PCB layout</li><li>SMT soldering</li><li>Oscilloscope</li><li>Fusion 360</li><li>3D printing</li></ul></div><div class="skill"><h3><span data-l="en">Web and mobile</span><span data-l="fr">Web et mobile</span></h3><ul class="tags"><li>Laravel</li><li>Vue.js</li><li>Django</li><li>Node.js / NestJS</li><li>React Native</li><li>Flutter</li><li>WordPress</li><li>MySQL</li><li>PostgreSQL</li></ul></div><div class="skill"><h3><span data-l="en">C++ desktop</span><span data-l="fr">C++ bureau</span></h3><ul class="tags"><li>C++17</li><li>Qt 6 / QML</li><li>CMake</li><li>SQLite</li><li>GCC / Clang</li></ul></div><div class="skill"><h3><span data-l="en">Cloud and DevOps</span><span data-l="fr">Cloud et DevOps</span></h3><ul class="tags"><li>AWS</li><li>Docker</li><li>CI/CD</li><li>GitLab CI</li><li>Linux</li><li>Git</li></ul></div><div class="skill"><h3><span data-l="en">Networks and infrastructure</span><span data-l="fr">Réseaux et infrastructure</span></h3><ul class="tags"><li>Cisco</li><li>Ubiquiti</li><li>VPN</li><li>Fiber</li><li>CCTV / NVR</li><li>Windows Server</li><li>Solar PV</li></ul></div></div>
+</div>
+</section>
+
+<style>
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.awards li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.awards .yr{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.awards b{font-family:var(--display);font-size:19px;line-height:1.2}
+.awards span.note{color:var(--muted);font-size:14.5px}
+</style>
+<section id="awards">
+<div class="wrap">
+<div class="sec-head"><p class="kicker"><span data-l="en">Recognition</span><span data-l="fr">Reconnaissance</span></p><h2><span data-l="en">Awards</span><span data-l="fr">Distinctions</span></h2></div>
+<ul class="awards"><li><span class="yr">2022</span><b><span data-l="en">First Prize, MTN Mobile Money Hackathon</span><span data-l="fr">1er prix, MTN Mobile Money Hackathon</span></b><span class="note"><span data-l="en">MTN Benin, for MoMo Finger</span><span data-l="fr">MTN Bénin, pour MoMo Finger</span></span></li><li><span class="yr">2019</span><b><span data-l="en">First Prize, ARCEP Innovation Competition</span><span data-l="fr">1er prix, concours d'innovation de l'ARCEP</span></b><span class="note"><span data-l="en">Benin telecom regulator</span><span data-l="fr">Régulateur des télécoms du Bénin</span></span></li><li><span class="yr">2019</span><b><span data-l="en">Delegate, Mobile World Congress</span><span data-l="fr">Délégué, Mobile World Congress</span></b><span class="note"><span data-l="en">Barcelona, with LoRa partner training</span><span data-l="fr">Barcelone, avec formation chez les partenaires LoRa</span></span></li><li><span class="yr">2018</span><b><span data-l="en">First Prize, AgriChallenge</span><span data-l="fr">1er prix, AgriChallenge</span></b><span class="note"><span data-l="en">Benin</span><span data-l="fr">Bénin</span></span></li><li><span class="yr">2018</span><b><span data-l="en">First Prize, Africa Startup Tour</span><span data-l="fr">1er prix, Africa Startup Tour</span></b><span class="note"><span data-l="en">Benin</span><span data-l="fr">Bénin</span></span></li></ul>
+</div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.contact a{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--accent)}
+.contact small{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.contact p.intro{grid-column:1/-1;color:var(--muted);max-width:60ch}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="contact">
+<div class="wrap">
+<div class="sec-head"><p class="kicker"><span data-l="en">Let's connect</span><span data-l="fr">Restons en contact</span></p><h2>Contact</h2></div>
+<div class="contact">
+<p class="intro"><span data-l="en">I am open to embedded systems, IoT, and software development roles in Omaha or remote, and to contract work through Factorial-T LLC.</span><span data-l="fr">Je suis ouvert aux postes en systèmes embarqués, IoT et développement logiciel, à Omaha ou à distance, ainsi qu'aux missions via Factorial-T LLC.</span></p>
+<a href="mailto:vkanontin@gmail.com"><small>Email</small>vkanontin@gmail.com</a>
+<a href="tel:+14026761733"><small><span data-l="en">Phone</span><span data-l="fr">Téléphone</span></small>(402) 676-1733</a>
+<a href="https://www.linkedin.com/in/vkanontin"><small>LinkedIn</small>linkedin.com/in/vkanontin</a>
+<a href="https://factorial-t.com"><small><span data-l="en">Company</span><span data-l="fr">Entreprise</span></small>factorial-t.com</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">Venceslas Kanontin · <span data-l="en">Embedded Systems and Software Engineer</span><span data-l="fr">Ingénieur systèmes embarqués et logiciel</span> · Omaha, Nebraska</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,en=document.getElementById('lang-en'),fr=document.getElementById('lang-fr');
+  function setLang(l,save){
+    root.setAttribute('data-lang',l);root.lang=l;
+    en.setAttribute('aria-pressed',l==='en');fr.setAttribute('aria-pressed',l==='fr');
+    if(save){try{localStorage.setItem('vk-lang',l)}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem('vk-lang')}catch(e){}
+  setLang(saved==='fr'?'fr':'en',false);
+  en.addEventListener('click',function(){setLang('en',true)});
+  fr.addEventListener('click',function(){setLang('fr',true)});
+})();
+</script>
+</body>
+</html>
